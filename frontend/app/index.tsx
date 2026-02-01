@@ -3,14 +3,14 @@ import { View, ScrollView, StyleSheet, Alert } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
-import Header from './components/Header';
-import Carousel from './components/Carousel';
-import CategoryList from './components/CategoryList';
-import SubcategoryList from './components/SubcategoryList';
-import ProductGrid from './components/ProductGrid';
+import Header from '../src/components/Header';
+import Carousel from '../src/components/Carousel';
+import CategoryList from '../src/components/CategoryList';
+import SubcategoryList from '../src/components/SubcategoryList';
+import ProductGrid from '../src/components/ProductGrid';
 
-import { carouselImages, categories } from './data/mockData';
-import { Item } from './types';
+import { carouselImages, categories } from '../src/data/mockData';
+import { Item } from '../src/types';
 
 export default function Index() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
