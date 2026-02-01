@@ -18,6 +18,13 @@ export const carouselImages: CarouselImage[] = [
   },
 ];
 
+// Helper to create colored rectangle data URI
+const createColorBox = (color: string, text: string) => 
+  `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='${color}' width='400' height='400'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='white' font-weight='bold' text-anchor='middle' dy='.3em'%3E${encodeURIComponent(text)}%3C/text%3E%3C/svg%3E`;
+
+const createBrandBox = (color: string, text: string) => 
+  `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='50' fill='${color}'/%3E%3Ctext x='50%25' y='50%25' font-size='14' fill='white' font-weight='bold' text-anchor='middle' dy='.3em'%3E${encodeURIComponent(text)}%3C/text%3E%3C/svg%3E`;
+
 export const categories: Category[] = [
   {
     id: 'mobiles',
@@ -27,7 +34,7 @@ export const categories: Category[] = [
       {
         id: 'samsung',
         name: 'Samsung',
-        image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100"%3E%3Crect fill="%230078D4" width="100" height="100"/%3E%3Ctext x="50%25" y="50%25" font-size="14" fill="white" text-anchor="middle" dy=".3em"%3ESamsung%3C/text%3E%3C/svg%3E',
+        image: createBrandBox('%230078D4', 'Samsung'),
         items: [
           {
             id: 'sam1',
@@ -40,7 +47,7 @@ export const categories: Category[] = [
           },
           {
             id: 'sam2',
-            image: 'https://via.placeholder.com/400/000000/FFFFFF?text=Galaxy+A54',
+            image: createColorBox('%23000000', 'Galaxy A54'),
             title: 'Samsung Galaxy A54',
             subtitle: '6GB RAM, 128GB Storage',
             price: 32999,
@@ -49,7 +56,7 @@ export const categories: Category[] = [
           },
           {
             id: 'sam3',
-            image: 'https://via.placeholder.com/400/1E3A8A/FFFFFF?text=Galaxy+M34',
+            image: createColorBox('%231E3A8A', 'Galaxy M34'),
             title: 'Samsung Galaxy M34',
             subtitle: '8GB RAM, 128GB Storage',
             price: 18999,
@@ -58,7 +65,7 @@ export const categories: Category[] = [
           },
           {
             id: 'sam4',
-            image: 'https://via.placeholder.com/400/7C3AED/FFFFFF?text=Galaxy+Z+Flip',
+            image: createColorBox('%237C3AED', 'Galaxy Z Flip'),
             title: 'Samsung Galaxy Z Flip 5',
             subtitle: '8GB RAM, 256GB Storage',
             price: 89999,
@@ -67,7 +74,7 @@ export const categories: Category[] = [
           },
           {
             id: 'sam5',
-            image: 'https://via.placeholder.com/400/10B981/FFFFFF?text=Galaxy+S23',
+            image: createColorBox('%2310B981', 'Galaxy S23'),
             title: 'Samsung Galaxy S23 FE',
             subtitle: '8GB RAM, 128GB Storage',
             price: 44999,
@@ -79,7 +86,7 @@ export const categories: Category[] = [
       {
         id: 'apple',
         name: 'Apple',
-        image: 'https://via.placeholder.com/100/000000/FFFFFF?text=Apple',
+        image: createBrandBox('%23000000', 'Apple'),
         items: [
           {
             id: 'app1',
@@ -92,7 +99,7 @@ export const categories: Category[] = [
           },
           {
             id: 'app2',
-            image: 'https://via.placeholder.com/400/E11D48/FFFFFF?text=iPhone+15',
+            image: createColorBox('%23E11D48', 'iPhone 15'),
             title: 'iPhone 15',
             subtitle: '128GB Storage',
             price: 79900,
@@ -101,7 +108,7 @@ export const categories: Category[] = [
           },
           {
             id: 'app3',
-            image: 'https://via.placeholder.com/400/3B82F6/FFFFFF?text=iPhone+14',
+            image: createColorBox('%233B82F6', 'iPhone 14'),
             title: 'iPhone 14',
             subtitle: '128GB Storage',
             price: 59900,
@@ -110,7 +117,7 @@ export const categories: Category[] = [
           },
           {
             id: 'app4',
-            image: 'https://via.placeholder.com/400/8B5CF6/FFFFFF?text=iPhone+13',
+            image: createColorBox('%238B5CF6', 'iPhone 13'),
             title: 'iPhone 13',
             subtitle: '128GB Storage',
             price: 49900,
@@ -119,7 +126,7 @@ export const categories: Category[] = [
           },
           {
             id: 'app5',
-            image: 'https://via.placeholder.com/400/EC4899/FFFFFF?text=iPhone+SE',
+            image: createColorBox('%23EC4899', 'iPhone SE'),
             title: 'iPhone SE 2022',
             subtitle: '64GB Storage',
             price: 39900,
@@ -131,11 +138,11 @@ export const categories: Category[] = [
       {
         id: 'xiaomi',
         name: 'Xiaomi',
-        image: 'https://via.placeholder.com/100/FF6900/FFFFFF?text=Xiaomi',
+        image: createBrandBox('%23FF6900', 'Xiaomi'),
         items: [
           {
             id: 'xia1',
-            image: 'https://via.placeholder.com/400/FF6900/FFFFFF?text=Redmi+Note+13',
+            image: createColorBox('%23FF6900', 'Redmi Note 13'),
             title: 'Redmi Note 13 Pro',
             subtitle: '8GB RAM, 128GB Storage',
             price: 23999,
@@ -144,7 +151,7 @@ export const categories: Category[] = [
           },
           {
             id: 'xia2',
-            image: 'https://via.placeholder.com/400/1E40AF/FFFFFF?text=Xiaomi+14',
+            image: createColorBox('%231E40AF', 'Xiaomi 14'),
             title: 'Xiaomi 14',
             subtitle: '12GB RAM, 256GB Storage',
             price: 69999,
@@ -153,7 +160,7 @@ export const categories: Category[] = [
           },
           {
             id: 'xia3',
-            image: 'https://via.placeholder.com/400/059669/FFFFFF?text=Poco+X6',
+            image: createColorBox('%23059669', 'Poco X6'),
             title: 'POCO X6 Pro',
             subtitle: '8GB RAM, 256GB Storage',
             price: 28999,
@@ -162,7 +169,7 @@ export const categories: Category[] = [
           },
           {
             id: 'xia4',
-            image: 'https://via.placeholder.com/400/DC2626/FFFFFF?text=Redmi+12',
+            image: createColorBox('%23DC2626', 'Redmi 12'),
             title: 'Redmi 12',
             subtitle: '6GB RAM, 128GB Storage',
             price: 12999,
@@ -171,7 +178,7 @@ export const categories: Category[] = [
           },
           {
             id: 'xia5',
-            image: 'https://via.placeholder.com/400/7C3AED/FFFFFF?text=Mi+11X',
+            image: createColorBox('%237C3AED', 'Mi 11X'),
             title: 'Mi 11X',
             subtitle: '6GB RAM, 128GB Storage',
             price: 18999,
@@ -183,11 +190,11 @@ export const categories: Category[] = [
       {
         id: 'realme',
         name: 'Realme',
-        image: 'https://via.placeholder.com/100/FFD700/000000?text=Realme',
+        image: createBrandBox('%23FFD700', 'Realme'),
         items: [
           {
             id: 'rea1',
-            image: 'https://via.placeholder.com/400/FACC15/000000?text=Realme+11',
+            image: createColorBox('%23FACC15', 'Realme 11'),
             title: 'Realme 11 Pro+',
             subtitle: '8GB RAM, 256GB Storage',
             price: 27999,
@@ -196,7 +203,7 @@ export const categories: Category[] = [
           },
           {
             id: 'rea2',
-            image: 'https://via.placeholder.com/400/0EA5E9/FFFFFF?text=Realme+GT',
+            image: createColorBox('%230EA5E9', 'Realme GT'),
             title: 'Realme GT 5G',
             subtitle: '12GB RAM, 256GB Storage',
             price: 37999,
@@ -205,7 +212,7 @@ export const categories: Category[] = [
           },
           {
             id: 'rea3',
-            image: 'https://via.placeholder.com/400/22C55E/FFFFFF?text=Realme+Narzo',
+            image: createColorBox('%2322C55E', 'Realme Narzo'),
             title: 'Realme Narzo 60',
             subtitle: '8GB RAM, 128GB Storage',
             price: 19999,
@@ -214,7 +221,7 @@ export const categories: Category[] = [
           },
           {
             id: 'rea4',
-            image: 'https://via.placeholder.com/400/F97316/FFFFFF?text=Realme+C55',
+            image: createColorBox('%23F97316', 'Realme C55'),
             title: 'Realme C55',
             subtitle: '6GB RAM, 128GB Storage',
             price: 13999,
@@ -223,7 +230,7 @@ export const categories: Category[] = [
           },
           {
             id: 'rea5',
-            image: 'https://via.placeholder.com/400/8B5CF6/FFFFFF?text=Realme+10',
+            image: createColorBox('%238B5CF6', 'Realme 10'),
             title: 'Realme 10 Pro',
             subtitle: '8GB RAM, 128GB Storage',
             price: 17999,
@@ -235,11 +242,11 @@ export const categories: Category[] = [
       {
         id: 'vivo',
         name: 'Vivo',
-        image: 'https://via.placeholder.com/100/1E40AF/FFFFFF?text=Vivo',
+        image: createBrandBox('%231E40AF', 'Vivo'),
         items: [
           {
             id: 'viv1',
-            image: 'https://via.placeholder.com/400/1E3A8A/FFFFFF?text=Vivo+V29',
+            image: createColorBox('%231E3A8A', 'Vivo V29'),
             title: 'Vivo V29 Pro',
             subtitle: '8GB RAM, 256GB Storage',
             price: 34999,
@@ -248,7 +255,7 @@ export const categories: Category[] = [
           },
           {
             id: 'viv2',
-            image: 'https://via.placeholder.com/400/DB2777/FFFFFF?text=Vivo+X90',
+            image: createColorBox('%23DB2777', 'Vivo X90'),
             title: 'Vivo X90',
             subtitle: '12GB RAM, 256GB Storage',
             price: 59999,
@@ -257,7 +264,7 @@ export const categories: Category[] = [
           },
           {
             id: 'viv3',
-            image: 'https://via.placeholder.com/400/059669/FFFFFF?text=Vivo+Y56',
+            image: createColorBox('%23059669', 'Vivo Y56'),
             title: 'Vivo Y56',
             subtitle: '8GB RAM, 128GB Storage',
             price: 19999,
@@ -266,7 +273,7 @@ export const categories: Category[] = [
           },
           {
             id: 'viv4',
-            image: 'https://via.placeholder.com/400/F59E0B/FFFFFF?text=Vivo+T2',
+            image: createColorBox('%23F59E0B', 'Vivo T2'),
             title: 'Vivo T2 5G',
             subtitle: '6GB RAM, 128GB Storage',
             price: 16999,
@@ -275,7 +282,7 @@ export const categories: Category[] = [
           },
           {
             id: 'viv5',
-            image: 'https://via.placeholder.com/400/7C3AED/FFFFFF?text=Vivo+Y100',
+            image: createColorBox('%237C3AED', 'Vivo Y100'),
             title: 'Vivo Y100',
             subtitle: '8GB RAM, 128GB Storage',
             price: 23999,
@@ -294,11 +301,11 @@ export const categories: Category[] = [
       {
         id: 'tv',
         name: 'TV',
-        image: 'https://via.placeholder.com/100/1F2937/FFFFFF?text=TV',
+        image: createBrandBox('%231F2937', 'TV'),
         items: [
           {
             id: 'tv1',
-            image: 'https://via.placeholder.com/400/000000/FFFFFF?text=Samsung+55+4K',
+            image: createColorBox('%23000000', 'Samsung 55" 4K'),
             title: 'Samsung 55" 4K Smart TV',
             subtitle: 'Crystal UHD, HDR10+',
             price: 45999,
@@ -307,7 +314,7 @@ export const categories: Category[] = [
           },
           {
             id: 'tv2',
-            image: 'https://via.placeholder.com/400/DC2626/FFFFFF?text=LG+OLED',
+            image: createColorBox('%23DC2626', 'LG OLED'),
             title: 'LG 55" OLED TV',
             subtitle: 'α9 Gen6 AI Processor',
             price: 109999,
@@ -316,7 +323,7 @@ export const categories: Category[] = [
           },
           {
             id: 'tv3',
-            image: 'https://via.placeholder.com/400/1E40AF/FFFFFF?text=Sony+Bravia',
+            image: createColorBox('%231E40AF', 'Sony Bravia'),
             title: 'Sony Bravia 50" 4K',
             subtitle: 'Google TV, Dolby Vision',
             price: 54999,
@@ -325,7 +332,7 @@ export const categories: Category[] = [
           },
           {
             id: 'tv4',
-            image: 'https://via.placeholder.com/400/059669/FFFFFF?text=Mi+TV',
+            image: createColorBox('%23059669', 'Mi TV'),
             title: 'Mi TV 43" Full HD',
             subtitle: 'Smart Android TV',
             price: 22999,
@@ -334,7 +341,7 @@ export const categories: Category[] = [
           },
           {
             id: 'tv5',
-            image: 'https://via.placeholder.com/400/7C3AED/FFFFFF?text=OnePlus+TV',
+            image: createColorBox('%237C3AED', 'OnePlus TV'),
             title: 'OnePlus 50" 4K TV',
             subtitle: 'QLED, Dolby Atmos',
             price: 34999,
@@ -346,11 +353,11 @@ export const categories: Category[] = [
       {
         id: 'fridge',
         name: 'Fridge',
-        image: 'https://via.placeholder.com/100/60A5FA/FFFFFF?text=Fridge',
+        image: createBrandBox('%2360A5FA', 'Fridge'),
         items: [
           {
             id: 'fri1',
-            image: 'https://via.placeholder.com/400/94A3B8/FFFFFF?text=LG+Fridge',
+            image: createColorBox('%2394A3B8', 'LG Fridge'),
             title: 'LG 260L Frost Free',
             subtitle: 'Inverter Compressor, 3 Star',
             price: 24999,
@@ -359,7 +366,7 @@ export const categories: Category[] = [
           },
           {
             id: 'fri2',
-            image: 'https://via.placeholder.com/400/0EA5E9/FFFFFF?text=Samsung+Fridge',
+            image: createColorBox('%230EA5E9', 'Samsung Fridge'),
             title: 'Samsung 324L Double Door',
             subtitle: 'Convertible, 3 Star',
             price: 32999,
@@ -368,7 +375,7 @@ export const categories: Category[] = [
           },
           {
             id: 'fri3',
-            image: 'https://via.placeholder.com/400/DC2626/FFFFFF?text=Whirlpool+Fridge',
+            image: createColorBox('%23DC2626', 'Whirlpool'),
             title: 'Whirlpool 265L Frost Free',
             subtitle: 'Intellisense Inverter, 3 Star',
             price: 23999,
@@ -377,7 +384,7 @@ export const categories: Category[] = [
           },
           {
             id: 'fri4',
-            image: 'https://via.placeholder.com/400/059669/FFFFFF?text=Haier+Fridge',
+            image: createColorBox('%23059669', 'Haier'),
             title: 'Haier 320L Side by Side',
             subtitle: 'Inverter Compressor, 5 Star',
             price: 39999,
@@ -386,7 +393,7 @@ export const categories: Category[] = [
           },
           {
             id: 'fri5',
-            image: 'https://via.placeholder.com/400/7C3AED/FFFFFF?text=Godrej+Fridge',
+            image: createColorBox('%237C3AED', 'Godrej'),
             title: 'Godrej 240L Single Door',
             subtitle: 'Direct Cool, 4 Star',
             price: 16999,
@@ -398,11 +405,11 @@ export const categories: Category[] = [
       {
         id: 'washing-machine',
         name: 'Washing Machine',
-        image: 'https://via.placeholder.com/100/10B981/FFFFFF?text=WM',
+        image: createBrandBox('%2310B981', 'WM'),
         items: [
           {
             id: 'wm1',
-            image: 'https://via.placeholder.com/400/64748B/FFFFFF?text=IFB+WM',
+            image: createColorBox('%2364748B', 'IFB WM'),
             title: 'IFB 6.5kg Front Load',
             subtitle: 'Steam Wash, 5 Star',
             price: 24999,
@@ -411,7 +418,7 @@ export const categories: Category[] = [
           },
           {
             id: 'wm2',
-            image: 'https://via.placeholder.com/400/0EA5E9/FFFFFF?text=LG+WM',
+            image: createColorBox('%230EA5E9', 'LG WM'),
             title: 'LG 7kg Front Load',
             subtitle: 'AI DD, Steam, 5 Star',
             price: 32999,
@@ -420,7 +427,7 @@ export const categories: Category[] = [
           },
           {
             id: 'wm3',
-            image: 'https://via.placeholder.com/400/8B5CF6/FFFFFF?text=Samsung+WM',
+            image: createColorBox('%238B5CF6', 'Samsung WM'),
             title: 'Samsung 7kg Top Load',
             subtitle: 'Wobble Technology, 5 Star',
             price: 19999,
@@ -429,7 +436,7 @@ export const categories: Category[] = [
           },
           {
             id: 'wm4',
-            image: 'https://via.placeholder.com/400/059669/FFFFFF?text=Bosch+WM',
+            image: createColorBox('%23059669', 'Bosch'),
             title: 'Bosch 6kg Front Load',
             subtitle: 'Anti-Vibration, 5 Star',
             price: 23999,
@@ -438,7 +445,7 @@ export const categories: Category[] = [
           },
           {
             id: 'wm5',
-            image: 'https://via.placeholder.com/400/DC2626/FFFFFF?text=Whirlpool+WM',
+            image: createColorBox('%23DC2626', 'Whirlpool'),
             title: 'Whirlpool 7.5kg Top Load',
             subtitle: 'Hard Water Wash, 5 Star',
             price: 16999,
@@ -457,11 +464,11 @@ export const categories: Category[] = [
       {
         id: 'electrical',
         name: 'Electrical',
-        image: 'https://via.placeholder.com/100/FBBF24/000000?text=Electric',
+        image: createBrandBox('%23FBBF24', 'Electric'),
         items: [
           {
             id: 'elec1',
-            image: 'https://via.placeholder.com/400/FBBF24/000000?text=Switch+Repair',
+            image: createColorBox('%23FBBF24', 'Switch Repair'),
             title: 'Switch & Socket Repair',
             subtitle: 'Expert electrician service',
             price: 199,
@@ -470,7 +477,7 @@ export const categories: Category[] = [
           },
           {
             id: 'elec2',
-            image: 'https://via.placeholder.com/400/F59E0B/FFFFFF?text=Fan+Install',
+            image: createColorBox('%23F59E0B', 'Fan Install'),
             title: 'Ceiling Fan Installation',
             subtitle: 'Professional installation',
             price: 299,
@@ -479,7 +486,7 @@ export const categories: Category[] = [
           },
           {
             id: 'elec3',
-            image: 'https://via.placeholder.com/400/EAB308/FFFFFF?text=Wiring',
+            image: createColorBox('%23EAB308', 'Wiring'),
             title: 'Home Wiring Checkup',
             subtitle: 'Complete electrical inspection',
             price: 499,
@@ -488,7 +495,7 @@ export const categories: Category[] = [
           },
           {
             id: 'elec4',
-            image: 'https://via.placeholder.com/400/CA8A04/FFFFFF?text=MCB+Repair',
+            image: createColorBox('%23CA8A04', 'MCB Repair'),
             title: 'MCB/Fuse Box Repair',
             subtitle: 'Quick MCB replacement',
             price: 349,
@@ -497,7 +504,7 @@ export const categories: Category[] = [
           },
           {
             id: 'elec5',
-            image: 'https://via.placeholder.com/400/A16207/FFFFFF?text=Light+Install',
+            image: createColorBox('%23A16207', 'Light Install'),
             title: 'Light Fixture Installation',
             subtitle: 'All types of lights',
             price: 249,
@@ -509,11 +516,11 @@ export const categories: Category[] = [
       {
         id: 'kitchen-help',
         name: 'Kitchen Help',
-        image: 'https://via.placeholder.com/100/EF4444/FFFFFF?text=Kitchen',
+        image: createBrandBox('%23EF4444', 'Kitchen'),
         items: [
           {
             id: 'kit1',
-            image: 'https://via.placeholder.com/400/DC2626/FFFFFF?text=Gas+Stove',
+            image: createColorBox('%23DC2626', 'Gas Stove'),
             title: 'Gas Stove Repair',
             subtitle: 'All brands servicing',
             price: 299,
@@ -522,7 +529,7 @@ export const categories: Category[] = [
           },
           {
             id: 'kit2',
-            image: 'https://via.placeholder.com/400/B91C1C/FFFFFF?text=Chimney+Clean',
+            image: createColorBox('%23B91C1C', 'Chimney Clean'),
             title: 'Chimney Cleaning',
             subtitle: 'Deep cleaning service',
             price: 599,
@@ -531,7 +538,7 @@ export const categories: Category[] = [
           },
           {
             id: 'kit3',
-            image: 'https://via.placeholder.com/400/991B1B/FFFFFF?text=Microwave',
+            image: createColorBox('%23991B1B', 'Microwave'),
             title: 'Microwave Repair',
             subtitle: 'Expert technician',
             price: 399,
@@ -540,7 +547,7 @@ export const categories: Category[] = [
           },
           {
             id: 'kit4',
-            image: 'https://via.placeholder.com/400/7F1D1D/FFFFFF?text=RO+Service',
+            image: createColorBox('%237F1D1D', 'RO Service'),
             title: 'RO Water Purifier Service',
             subtitle: 'Installation & repair',
             price: 499,
@@ -549,7 +556,7 @@ export const categories: Category[] = [
           },
           {
             id: 'kit5',
-            image: 'https://via.placeholder.com/400/EF4444/FFFFFF?text=Dishwasher',
+            image: createColorBox('%23EF4444', 'Dishwasher'),
             title: 'Dishwasher Installation',
             subtitle: 'Professional setup',
             price: 799,
@@ -561,11 +568,11 @@ export const categories: Category[] = [
       {
         id: 'plumber',
         name: 'Plumber',
-        image: 'https://via.placeholder.com/100/3B82F6/FFFFFF?text=Plumber',
+        image: createBrandBox('%233B82F6', 'Plumber'),
         items: [
           {
             id: 'plu1',
-            image: 'https://via.placeholder.com/400/2563EB/FFFFFF?text=Tap+Repair',
+            image: createColorBox('%232563EB', 'Tap Repair'),
             title: 'Tap Repair & Replacement',
             subtitle: 'All types of taps',
             price: 199,
@@ -574,7 +581,7 @@ export const categories: Category[] = [
           },
           {
             id: 'plu2',
-            image: 'https://via.placeholder.com/400/1D4ED8/FFFFFF?text=Drainage',
+            image: createColorBox('%231D4ED8', 'Drainage'),
             title: 'Drainage Blockage',
             subtitle: 'Fast unblocking service',
             price: 399,
@@ -583,7 +590,7 @@ export const categories: Category[] = [
           },
           {
             id: 'plu3',
-            image: 'https://via.placeholder.com/400/1E40AF/FFFFFF?text=Toilet',
+            image: createColorBox('%231E40AF', 'Toilet'),
             title: 'Toilet Installation',
             subtitle: 'Complete setup',
             price: 899,
@@ -592,7 +599,7 @@ export const categories: Category[] = [
           },
           {
             id: 'plu4',
-            image: 'https://via.placeholder.com/400/1E3A8A/FFFFFF?text=Pipeline',
+            image: createColorBox('%231E3A8A', 'Pipeline'),
             title: 'Pipeline Leak Repair',
             subtitle: 'Emergency service available',
             price: 499,
@@ -601,7 +608,7 @@ export const categories: Category[] = [
           },
           {
             id: 'plu5',
-            image: 'https://via.placeholder.com/400/3B82F6/FFFFFF?text=Shower',
+            image: createColorBox('%233B82F6', 'Shower'),
             title: 'Shower Installation',
             subtitle: 'Professional fitting',
             price: 599,
@@ -613,11 +620,11 @@ export const categories: Category[] = [
       {
         id: 'cleaning',
         name: 'Cleaning',
-        image: 'https://via.placeholder.com/100/10B981/FFFFFF?text=Clean',
+        image: createBrandBox('%2310B981', 'Clean'),
         items: [
           {
             id: 'cle1',
-            image: 'https://via.placeholder.com/400/059669/FFFFFF?text=Deep+Clean',
+            image: createColorBox('%23059669', 'Deep Clean'),
             title: 'Home Deep Cleaning',
             subtitle: '2 BHK complete cleaning',
             price: 2999,
@@ -626,7 +633,7 @@ export const categories: Category[] = [
           },
           {
             id: 'cle2',
-            image: 'https://via.placeholder.com/400/047857/FFFFFF?text=Sofa+Clean',
+            image: createColorBox('%23047857', 'Sofa Clean'),
             title: 'Sofa Cleaning',
             subtitle: '3 seater sofa',
             price: 899,
@@ -635,7 +642,7 @@ export const categories: Category[] = [
           },
           {
             id: 'cle3',
-            image: 'https://via.placeholder.com/400/065F46/FFFFFF?text=Bathroom',
+            image: createColorBox('%23065F46', 'Bathroom'),
             title: 'Bathroom Deep Cleaning',
             subtitle: 'Includes sanitization',
             price: 699,
@@ -644,7 +651,7 @@ export const categories: Category[] = [
           },
           {
             id: 'cle4',
-            image: 'https://via.placeholder.com/400/064E3B/FFFFFF?text=Kitchen',
+            image: createColorBox('%23064E3B', 'Kitchen'),
             title: 'Kitchen Deep Cleaning',
             subtitle: 'Complete kitchen service',
             price: 1299,
@@ -653,7 +660,7 @@ export const categories: Category[] = [
           },
           {
             id: 'cle5',
-            image: 'https://via.placeholder.com/400/10B981/FFFFFF?text=Carpet',
+            image: createColorBox('%2310B981', 'Carpet'),
             title: 'Carpet Cleaning',
             subtitle: 'Steam cleaning',
             price: 599,
@@ -672,11 +679,11 @@ export const categories: Category[] = [
       {
         id: 'house',
         name: 'House',
-        image: 'https://via.placeholder.com/100/8B5CF6/FFFFFF?text=House',
+        image: createBrandBox('%238B5CF6', 'House'),
         items: [
           {
             id: 'hou1',
-            image: 'https://via.placeholder.com/400/7C3AED/FFFFFF?text=2BHK+Flat',
+            image: createColorBox('%237C3AED', '2BHK Flat'),
             title: '2 BHK Flat in Indiranagar',
             subtitle: 'Furnished, 1200 sq.ft',
             price: 25000,
@@ -685,7 +692,7 @@ export const categories: Category[] = [
           },
           {
             id: 'hou2',
-            image: 'https://via.placeholder.com/400/6D28D9/FFFFFF?text=3BHK+Villa',
+            image: createColorBox('%236D28D9', '3BHK Villa'),
             title: '3 BHK Villa in Whitefield',
             subtitle: 'Semi-furnished, 1800 sq.ft',
             price: 45000,
@@ -694,7 +701,7 @@ export const categories: Category[] = [
           },
           {
             id: 'hou3',
-            image: 'https://via.placeholder.com/400/5B21B6/FFFFFF?text=1BHK+Flat',
+            image: createColorBox('%235B21B6', '1BHK Flat'),
             title: '1 BHK Flat in Koramangala',
             subtitle: 'Furnished, 600 sq.ft',
             price: 18000,
@@ -703,7 +710,7 @@ export const categories: Category[] = [
           },
           {
             id: 'hou4',
-            image: 'https://via.placeholder.com/400/4C1D95/FFFFFF?text=Studio',
+            image: createColorBox('%234C1D95', 'Studio'),
             title: 'Studio Apartment in HSR',
             subtitle: 'Fully furnished, 400 sq.ft',
             price: 12000,
@@ -712,7 +719,7 @@ export const categories: Category[] = [
           },
           {
             id: 'hou5',
-            image: 'https://via.placeholder.com/400/8B5CF6/FFFFFF?text=Penthouse',
+            image: createColorBox('%238B5CF6', 'Penthouse'),
             title: 'Penthouse in MG Road',
             subtitle: 'Luxury furnished, 2500 sq.ft',
             price: 75000,
@@ -724,11 +731,11 @@ export const categories: Category[] = [
       {
         id: 'shop',
         name: 'Shop',
-        image: 'https://via.placeholder.com/100/F97316/FFFFFF?text=Shop',
+        image: createBrandBox('%23F97316', 'Shop'),
         items: [
           {
             id: 'sho1',
-            image: 'https://via.placeholder.com/400/EA580C/FFFFFF?text=Retail+Shop',
+            image: createColorBox('%23EA580C', 'Retail Shop'),
             title: 'Retail Shop in Brigade Road',
             subtitle: 'Ground floor, 800 sq.ft',
             price: 50000,
@@ -737,7 +744,7 @@ export const categories: Category[] = [
           },
           {
             id: 'sho2',
-            image: 'https://via.placeholder.com/400/C2410C/FFFFFF?text=Office+Space',
+            image: createColorBox('%23C2410C', 'Office Space'),
             title: 'Office Space in Electronic City',
             subtitle: 'Furnished, 1200 sq.ft',
             price: 35000,
@@ -746,7 +753,7 @@ export const categories: Category[] = [
           },
           {
             id: 'sho3',
-            image: 'https://via.placeholder.com/400/9A3412/FFFFFF?text=Restaurant',
+            image: createColorBox('%239A3412', 'Restaurant'),
             title: 'Restaurant Space in Jayanagar',
             subtitle: 'Commercial, 1500 sq.ft',
             price: 80000,
@@ -755,7 +762,7 @@ export const categories: Category[] = [
           },
           {
             id: 'sho4',
-            image: 'https://via.placeholder.com/400/7C2D12/FFFFFF?text=Warehouse',
+            image: createColorBox('%237C2D12', 'Warehouse'),
             title: 'Warehouse in Peenya',
             subtitle: 'Industrial, 5000 sq.ft',
             price: 60000,
@@ -764,7 +771,7 @@ export const categories: Category[] = [
           },
           {
             id: 'sho5',
-            image: 'https://via.placeholder.com/400/F97316/FFFFFF?text=Showroom',
+            image: createColorBox('%23F97316', 'Showroom'),
             title: 'Showroom in Marathahalli',
             subtitle: 'Prime location, 2000 sq.ft',
             price: 100000,
