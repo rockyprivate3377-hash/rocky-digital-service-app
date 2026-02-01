@@ -40,6 +40,8 @@ export default function Index() {
 
   // Handle subcategory selection
   const handleSubcategorySelect = (subcategoryId: string) => {
+    console.log('Subcategory selected:', subcategoryId);
+    console.log('Items to display:', itemsToDisplay.length);
     setSelectedSubcategory(subcategoryId);
   };
 
