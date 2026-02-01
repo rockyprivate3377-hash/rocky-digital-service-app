@@ -26,10 +26,6 @@ export default function Index() {
   );
   const itemsToDisplay = currentSubcategory?.items || [];
 
-  console.log('Debug - Selected Category:', selectedCategory);
-  console.log('Debug - Selected Subcategory:', selectedSubcategory);
-  console.log('Debug - Items to display:', itemsToDisplay.length);
-
   // Handle category selection
   const handleCategorySelect = (categoryId: string) => {
     if (selectedCategory === categoryId) {
