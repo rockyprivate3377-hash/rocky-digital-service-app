@@ -1,30 +1,111 @@
-import { Text, View, StyleSheet, Image } from "react-native";
+import React, { useState } from 'react';
+import { View, ScrollView, StyleSheet, Alert } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+import Header from './components/Header';
+import Carousel from './components/Carousel';
+import CategoryList from './components/CategoryList';
+import SubcategoryList from './components/SubcategoryList';
+import ProductGrid from './components/ProductGrid';
+
+import { carouselImages, categories } from './data/mockData';
+import { Item } from './types';
 
 export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
+
+  // Get current category data
+  const currentCategory = categories.find((cat) => cat.id === selectedCategory);
+  const subcategories = currentCategory?.subcategories || [];
+  
+  // Get current items to display
+  const currentSubcategory = subcategories.find(
+    (sub) => sub.id === selectedSubcategory
+  );
+  const itemsToDisplay = currentSubcategory?.items || [];
+
+  // Handle category selection
+  const handleCategorySelect = (categoryId: string) => {
+    if (selectedCategory === categoryId) {
+      // Deselect if already selected
+      setSelectedCategory(null);
+      setSelectedSubcategory(null);
+    } else {
+      setSelectedCategory(categoryId);
+      setSelectedSubcategory(null);
+    }
+  };
+
+  // Handle subcategory selection
+  const handleSubcategorySelect = (subcategoryId: string) => {
+    setSelectedSubcategory(subcategoryId);
+  };
+
+  // Handle product press (ready for future navigation)
+  const handleProductPress = (item: Item) => {
+    Alert.alert('Product Selected', `You selected: ${item.title}\n\nReady for product details page!`);
+    // Future: Navigate to product details page
+    // Example: navigation.navigate('ProductDetails', { productId: item.id });
+  };
 
   return (
-    <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
-    </View>
+    <SafeAreaProvider>
+      <View style={styles.container}>
+        <StatusBar style="dark" />
+        
+        {/* Sticky Header */}
+        <Header />
+
+        {/* Scrollable Content */}
+        <ScrollView
+          style={styles.scrollView}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
+          {/* Carousel */}
+          <Carousel images={carouselImages} />
+
+          {/* Categories */}
+          <CategoryList
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onSelectCategory={handleCategorySelect}
+          />
+
+          {/* Subcategories (show only if category is selected) */}
+          {selectedCategory && subcategories.length > 0 && (
+            <SubcategoryList
+              subcategories={subcategories}
+              selectedSubcategory={selectedSubcategory}
+              onSelectSubcategory={handleSubcategorySelect}
+            />
+          )}
+
+          {/* Product Grid (show only if subcategory is selected) */}
+          {selectedSubcategory && (
+            <ProductGrid
+              items={itemsToDisplay}
+              title={currentSubcategory?.name}
+              onProductPress={handleProductPress}
+            />
+          )}
+        </ScrollView>
+      </View>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#F9FAFB',
   },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 32,
   },
 });
