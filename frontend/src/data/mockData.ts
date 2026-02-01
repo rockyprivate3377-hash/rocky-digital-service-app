@@ -27,7 +27,7 @@ export const categories: Category[] = [
       {
         id: 'samsung',
         name: 'Samsung',
-        image: 'https://via.placeholder.com/100/0078D4/FFFFFF?text=Samsung',
+        image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100"%3E%3Crect fill="%230078D4" width="100" height="100"/%3E%3Ctext x="50%25" y="50%25" font-size="14" fill="white" text-anchor="middle" dy=".3em"%3ESamsung%3C/text%3E%3C/svg%3E',
         items: [
           {
             id: 'sam1',
